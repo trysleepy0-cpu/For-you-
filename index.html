@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f1b3d">
+<title>Yuna's Penguin Wonderland ❤️🐧</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="fx" aria-hidden="true"></div>
+<div id="flash"></div>
+<button id="musicButton" aria-label="Toggle background music" title="Music on/off">♫</button>
+
+<div id="start" class="overlay">
+  <p class="tag">A little world made just for you</p>
+  <h1>Yuna's<br><span>Penguin Wonderland</span></h1>
+  <button class="btn" id="startBtn">Tap to begin ✨</button>
+  <p class="note">🔊 Turn your sound on for the full magic</p>
+</div>
+
+<section class="scene" id="prologue">
+  <div class="sky"></div>
+  <svg class="mount" viewBox="0 0 400 200" preserveAspectRatio="none">
+    <polygon points="0,200 0,110 70,30 130,100 190,50 260,120 320,40 400,110 400,200" fill="#34426f"/>
+    <polygon points="70,30 55,52 70,46 82,56" fill="#fff"/><polygon points="190,50 176,70 190,64 202,72" fill="#fff"/><polygon points="320,40 304,62 320,56 334,66" fill="#fff"/>
+    <polygon points="0,200 0,150 90,100 170,150 250,110 340,150 400,125 400,200" fill="#4a5a8c"/>
+  </svg>
+  <div class="ground"></div>
+  <div id="star">⭐</div>
+  <div class="pg" id="pgL" style="left:30%"><div class="peng" data-scarf="#ff8fb3"></div></div>
+  <div class="pg" id="pgR" style="left:70%"><div class="peng flip" data-scarf="#8fc4ff"></div></div>
+  <div class="msg" id="pMsg"><h2>HAPPY BIRTHDAY<br>YUNA! ❤️</h2><button class="btn glow" id="goInside">GO INSIDE ✨</button></div>
+</section>
+
+<section class="scene" id="l1">
+  <div class="inner">
+    <p class="tag">Level 1 · Birthday Surprise 🎂</p>
+    <div class="peng-row"><div class="peng sm bounce" data-scarf="#ff8fb3"></div><div class="peng sm bounce flip" data-scarf="#8fc4ff" style="animation-delay:.3s"></div></div>
+    <h2>Happy Birthday, Yuna! 🎉</h2>
+    <p class="sub">The penguins baked you a cake. Tap the candles or the button!</p>
+    <div id="cake">
+      <div class="candles"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      <div class="tier t1"></div><div class="tier t2"></div><div class="slice"></div><div class="plate"></div>
+    </div>
+    <button class="btn" id="blowBtn">Blow the candles 💨</button>
+     <button class="btn hide" id="cutBtn">Cut the cake 🍰</button>
+    <button class="btn glow hide" id="n1">Next level ✨</button>
+  </div>
+</section>
+
+<section class="scene" id="l2">
+  <div class="inner">
+    <p class="tag">Level 2 · Yes or No ❤️</p>
+    <div class="peng big" id="askPeng" data-scarf="#ff8fb3"></div>
+    <h2 id="q">Yuna… can the penguins show you a little surprise? 🥺</h2>
+    <div id="pleaseYes" class="hide" role="status" aria-live="polite">PLEASE CHOOSE YES</div>
+    <p class="sub hide" id="sadNote">(Nobody is upset. Just one very small, very wobbly penguin 🐧💕)</p>
+    <div class="row"><button class="btn yes" id="yesBtn">YES 💖</button><button class="btn no" id="noBtn">NO</button></div>
+    <button class="btn glow hide" id="n2">Open the surprise ✨</button>
+  </div>
+</section>
+
+<section class="scene" id="l3">
+  <div class="inner">
+    <p class="tag">Level 3 · A letter for you 💌</p>
+    <div id="env">💌<small>tap to open</small></div>
+    <div class="letter hide" id="letter">
+      <h2>For you, Yuna</h2>
+      <p>Happy Birthday, Yuna! 🎂❤️</p>
+      <p>I know that I have made mistakes. There are things I wish I had handled differently, and I am truly sorry for the moments when my actions or words hurt you.</p>
+      <p class="key">I hope someday you can forgive me.</p>
+      <p class="key">I wish I could have another chance to make things right.</p>
+      <p class="key">I don't expect anything. I just wanted to say I'm sorry.</p>
+      <p>I am not writing this to pressure you or make you feel that you owe me anything. Your happiness matters, and I sincerely wish the best for you, whatever happens.</p>
+      <p class="sign">With love and sincere wishes, ❤️</p>
+    </div>
+    <button class="btn glow hide" id="n3">Next level ✨</button>
+  </div>
+</section>
+
+<section class="scene" id="l4">
+  <div class="inner wide">
+    <p class="tag">Level 4 · Nine Memories 📸</p>
+    <h2>Scratch to reveal 🧊</h2>
+    <p class="sub" id="prog">0 / 9 revealed</p>
+    <div id="grid"></div>
+    <button class="btn glow hide" id="n4">Final wish ✨</button>
+  </div>
+</section>
+
+<section class="scene" id="l5">
+  <div class="inner">
+    <p class="tag">Level 5 · Final Birthday Wish ❤️</p>
+    <div class="finale"><div class="fstar">⭐</div><div class="peng-row"><div class="peng sm sway" data-scarf="#ff8fb3"></div><span class="bigheart">❤️</span><div class="peng sm sway flip" data-scarf="#8fc4ff"></div></div><div class="ground2"></div></div>
+    <h2>Happy Birthday, Yuna ❤️</h2>
+    <div class="letter">
+      <p>May your life be full of <b>happiness</b>, <b>success</b>, <b>peace</b> and a beautiful, gentle future. May every dream you carry find its way to you.</p>
+      <p>And once more, from my heart: I'm sorry. I wish you only light, warmth and love, always.</p>
+    </div>
+    <button class="btn" id="again">Watch the story again 🐧</button>
+  </div>
+</section>
+
+<audio id="bgMusic" src="assets/yuna-birthday-bgm.mp3" loop preload="none"></audio>
+<script src="script.js"></script>
+</body>
+</html>
